@@ -165,10 +165,16 @@ preselects the matching amount band.
 
 ## Reference assets
 
-The client-supplied source material (logo artwork, the three flyers, and the earlier
-draft homepage) lives in `reference/` on the working machine. It is **git-ignored** —
-this repository is public, and the raw artwork is not needed to build or deploy.
+The client-supplied source material is committed under `reference/`:
 
-The only brand asset the site actually requires is `public/brand/3c-globe.jpg`, which is
-committed. Every appearance of the globe — header, footer, hero, dividers — is derived
-from that one file.
+| File | What it is |
+| --- | --- |
+| `logo-3c-globe.jpeg` | Master logo artwork — the backlit globe the whole design system is derived from |
+| `flyer-funding-options.jpeg` | The four highlighted funding options and the R250,000–R50,000,000 range |
+| `flyer-services.jpeg` | Full service taxonomy and contact details |
+| `flyer-international.jpeg` | International offerings, SPV/banking and bank instruments |
+| `draft-homepage.png` | Earlier draft homepage, kept as an IA reference only |
+
+Nothing in `reference/` is served or imported. The only brand asset the site actually
+requires is `public/brand/3c-globe.jpg` — every appearance of the globe (header, footer,
+hero, dividers) is derived from that one file.

@@ -10,8 +10,3 @@ npm-debug.log*
 .vercel
 next-env.d.ts
 tsconfig.tsbuildinfo
-
-# Client-supplied source artwork and flyers. Kept locally for design reference;
-# not committed, since this repository is public. The only brand asset the site
-# actually needs is public/brand/3c-globe.jpg.
-reference/
