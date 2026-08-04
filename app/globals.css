@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --shell: 88rem;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink-600 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(232, 114, 12, 0.85);
+    color: #0e0e10;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f5a623;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Dark sections opt into the inverted hairline + text defaults. */
+  .on-dark {
+    @apply bg-ink text-white/70;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-gutter;
+  }
+
+  .hairline {
+    @apply border-white/[0.08];
+  }
+
+  .hairline-dark {
+    @apply border-black/[0.08];
+  }
+
+  /* Print-like grain, kept extremely low so it reads as paper, not noise. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .grain-strong::after {
+    opacity: 0.09;
+  }
+
+  /* Faint surveyor's grid used behind stat/dark strips. */
+  .topo-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center;
+  }
+
+  .text-ember-gradient {
+    @apply bg-ember-gradient bg-clip-text text-transparent;
+  }
+
+  .rule-ember {
+    background: linear-gradient(90deg, rgba(232, 114, 12, 0) 0%, rgba(232, 114, 12, 0.9) 18%, rgba(245, 166, 35, 0.9) 50%, rgba(232, 114, 12, 0) 100%);
+  }
+
+  .rail-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .rail-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Wireframe meridians fake a rotating sphere: a meridian's projected width
+   tracks cos(t), so scaling X through 1 → 0 → -1 reads as rotation in 2D. */
+@keyframes meridian-spin {
+  0% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(0.02);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  75% {
+    transform: scaleX(0.02);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.meridian {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meridian-spin var(--spin, 90s) linear infinite;
+  animation-delay: var(--spin-delay, 0s);
+}
+
+@layer utilities {
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 78%, transparent 100%);
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
