@@ -45,13 +45,17 @@ export function Hero() {
       </div>
 
       {/* The globe: bleeding off the right edge, screen-blended so the artwork's
-          black field drops out and only the lit sphere remains. */}
-      <motion.div
+          black field drops out and only the lit sphere remains. The wrapper owns
+          the placement (including the -50% centring) because Framer writes its
+          own inline transform on the animated child, which would overwrite it. */}
+      <div
         aria-hidden
-        style={reduced ? undefined : { y: globeY, scale: globeScale }}
-        className="pointer-events-none absolute -right-[42%] top-[42%] -z-[5] w-[95vw] max-w-[46rem] -translate-y-1/2 opacity-80 sm:-right-[26%] sm:w-[72vw] lg:-right-[7%] lg:top-1/2 lg:w-[44vw] lg:opacity-90"
+        className="pointer-events-none absolute -right-[42%] top-[42%] -z-[5] w-[95vw] max-w-[46rem] -translate-y-1/2 opacity-90 sm:-right-[26%] sm:w-[72vw] lg:-right-[7%] lg:top-1/2 lg:w-[44vw] lg:opacity-100"
       >
-        <div className="relative aspect-square">
+        <motion.div
+          className="relative aspect-square"
+          style={reduced ? undefined : { y: globeY, scale: globeScale }}
+        >
           <div className="absolute inset-[16%] animate-glow-breathe rounded-full bg-ember-glow blur-3xl" />
           <GlobeArt className="mix-blend-screen" />
           <GlobeMotif
@@ -59,8 +63,8 @@ export function Hero() {
             spin={160}
             showGlow={false}
           />
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
       {/* Below lg the globe sits under the copy rather than beside it, so it
           needs a scrim to keep the headline and lede legible over it. */}
