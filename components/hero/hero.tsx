@@ -30,17 +30,19 @@ export function Hero() {
       ref={ref}
       className="grain grain-strong relative isolate flex min-h-[92svh] items-center overflow-hidden bg-ink pb-28 pt-36 lg:min-h-screen lg:pb-40 lg:pt-32"
     >
-      {/* Skyline, held right back — atmosphere rather than subject. */}
+      {/* Skyline: atmosphere rather than subject, but legible as a city. The
+          left of the scrim stays fully opaque so the copy sits on flat ink; it
+          only thins out past the headline where the texture can show. */}
       <div className="absolute inset-0 -z-10" aria-hidden>
         <Image
-          src={unsplash(img.heroSkyline, 2000, 65)}
+          src={unsplash(img.heroSkyline, 2000, 75)}
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-[0.14]"
+          className="object-cover object-center opacity-[0.3]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/95 to-ink/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/55" />
         <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink to-transparent" />
       </div>
 
@@ -111,22 +113,11 @@ export function Hero() {
             </motion.span>
           </h1>
 
-          <motion.p
-            className="mt-9 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
-            initial={reduced ? undefined : { opacity: 0, y: 20 }}
-            animate={reduced ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.95, ease: EASE_EXPO, delay: 0.5 }}
-          >
-            3C Holdings provides tailored funding solutions that empower businesses to
-            start, grow, acquire and succeed — backed by 100+ funding partners and an
-            international desk spanning 90+ countries.
-          </motion.p>
-
           <motion.div
             className="mt-11 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
             initial={reduced ? undefined : { opacity: 0, y: 20 }}
             animate={reduced ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.95, ease: EASE_EXPO, delay: 0.6 }}
+            transition={{ duration: 0.95, ease: EASE_EXPO, delay: 0.5 }}
           >
             <ActionLink href="/solutions" variant="ember">
               Explore solutions
@@ -140,7 +131,7 @@ export function Hero() {
             className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.7rem] uppercase tracking-wider2 text-white/35"
             initial={reduced ? undefined : { opacity: 0 }}
             animate={reduced ? undefined : { opacity: 1 }}
-            transition={{ duration: 1.1, ease: EASE_EXPO, delay: 0.8 }}
+            transition={{ duration: 1.1, ease: EASE_EXPO, delay: 0.65 }}
           >
             <span>Fast approvals</span>
             <span className="text-ember/60">·</span>
